@@ -1,0 +1,16 @@
+{
+    "Comment": "Simple state machine for versioning and alias demo",
+    "StartAt": "Call Hello Lambda",
+    "States": {
+        "Call Hello Lambda": {
+            "Type": "Task",
+            "Resource": "arn:aws:states:::lambda:invoke",
+            "OutputPath": "$.Payload",
+            "Parameters": {
+                "FunctionName": "${HelloFunctionArn}",
+                "Payload.$": "$"
+            },
+            "End": true
+        }
+    }
+}
